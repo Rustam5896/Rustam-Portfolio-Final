@@ -1,32 +1,30 @@
 ﻿<!DOCTYPE HTML>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 
 <head>
-  <title>Rustam Ali | Web Developer & Software Developer</title>
+  <title>Rustam Ali | Full-Stack &amp; Software Developer</title>
   <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Rustam Ali | B.Tech CSIT Student | Java Developer | Web Developer | Software Engineer | Portfolio showcasing projects, skills, certifications, and achievements." />
-<meta name="keywords" content="Rustam Ali, Portfolio, Java Developer, Web Developer, Software Engineer, B.Tech CSIT, HTML, CSS, JavaScript, GitHub, Projects" />
-<meta name="author" content="Rustam Ali" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rustam Ali | B.Tech CSIT Student | Full-Stack &amp; Software Developer (React.js, Node.js, Express.js, Java, MySQL, MongoDB) | Portfolio, Projects, Resume &amp; Certifications." />
+  <meta name="keywords" content="Rustam Ali, Portfolio, Full-Stack Developer, Java Developer, React.js, Node.js, MongoDB, MySQL, B.Tech CSIT, GitHub" />
+  <meta name="author" content="Rustam Ali" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="assets/css/portfolio.css" />
-  <!-- AOS Animation Library -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <style>
-    .contact-form form { display: flex; flex-direction: column; gap: 18px; }
-    .contact-form .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .contact-form .form-group { display: flex; flex-direction: column; gap: 8px; }
-    .contact-form input,
-    .contact-form textarea { width: 100%; border-radius: 12px; border: 1px solid rgba(100, 116, 139, 0.25); padding: 16px 18px; background: var(--bg2); color: var(--text); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .contact-form input:focus,
-    .contact-form textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
-    .contact-form .btn-full { width: 100%; justify-content: center; }
-    .form-status { min-height: 1.4rem; font-size: 0.95rem; margin: 0; color: #10b981; transition: color 0.2s ease; }
-    .form-status.error { color: #ef4444; }
-    @media (max-width: 820px) {
-      .contact-form .form-row { grid-template-columns: 1fr; }
-    }
+    /* contact form inline overrides */
+    .contact-form form{display:flex;flex-direction:column;gap:0;}
+    .form-status.error{color:#ef4444;}
   </style>
 </head>
 
@@ -34,21 +32,34 @@
 
   <!-- ========== NAVBAR ========== -->
   <nav id="navbar">
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
     <div class="nav-container">
-      <a href="#home" class="nav-logo">Rustam<span>Ali</span></a>
+      <a href="#home" class="nav-logo" aria-label="Rustam Ali Home">
+        <span class="nav-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 19V5H13.4C16.5 5 18.5 6.8 18.5 9.6C18.5 11.7 17.2 13.4 15 14L19 19H15.2L11.6 14.3H8.4V19H5ZM8.4 11.6H13C14.4 11.6 15.2 10.9 15.2 9.7C15.2 8.4 14.4 7.7 13 7.7H8.4V11.6Z" fill="currentColor"/>
+            <circle cx="19" cy="5.5" r="2.2" fill="#DF9C8B"/>
+          </svg>
+        </span>
+        <span class="nav-logo-copy">
+          <span class="nav-logo-text">Rustam <span>Ali</span></span>
+          <span class="nav-logo-sub">Software Engineer</span>
+        </span>
+      </a>
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button id="darkModeToggle" class="dark-toggle" aria-label="Toggle dark mode">
+        <button type="button" class="nav-resume-btn" data-open-resume aria-label="View Resume">
+          <i class="fas fa-file-pdf"></i>
+          <span>Resume</span>
+        </button>
+        <button id="darkModeToggle" class="dark-toggle" aria-label="Toggle theme">
           <i class="fas fa-moon"></i>
         </button>
         <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
@@ -58,156 +69,114 @@
     </div>
   </nav>
 
-  <!-- ========== HOME ========== -->
-  <section id="home" class="hero-section">
+  <!-- ========== HERO ========== -->
+  <section id="home">
+    <div class="hero-section">
 
-    <!-- Background decorative blobs -->
-    <div class="hero-blob hero-blob-1"></div>
-    <div class="hero-blob hero-blob-2"></div>
+      <!-- LEFT: Editorial Content -->
+      <div class="hero-content" data-aos="fade-right" data-aos-duration="850">
 
-    <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
-
-      <!-- Status badge -->
-      <div class="hero-status-badge">
-        <span class="hero-status-dot"></span>
-        <span>Available for Internship &amp; Placement</span>
-      </div>
-
-      <!-- Name -->
-      <h1 class="hero-name">
-        <span class="hero-name-sub">Hello, I'm</span>
-        <span class="hero-name-main">Rustam Ali</span>
-      </h1>
-
-      <!-- Typing role -->
-      <div class="hero-role-wrapper">
-        <span class="hero-role-prefix">I'm a </span>
-        <span class="hero-role-typed">
-          <span id="typed-text"></span><span class="cursor">|</span>
-        </span>
-      </div>
-
-      <!-- Description -->
-      <p class="hero-desc">
-        Passionate <strong>B.Tech CSIT student</strong> at SIRT Bhopal, building responsive websites
-        and real-world software solutions. Focused on clean code, modern design, and continuous growth.
-      </p>
-
-      <!-- Stats row -->
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-num">3+</span>
-          <span class="hero-stat-label">Projects</span>
+        <div class="hero-status-badge">
+          <span class="hero-status-dot"></span>
+          Available for Software &amp; Full-Stack Roles
         </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">2</span>
-          <span class="hero-stat-label">Certifications</span>
+
+        <h1 class="hero-name">
+          <span class="hero-name-sub">B.Tech CSIT · SIRT Bhopal</span>
+          <span class="hero-name-main">Hi, I&rsquo;m <span class="highlight">Rustam Ali</span></span>
+        </h1>
+
+        <div class="hero-role-wrapper">
+          <span class="hero-role-prefix">Building as a</span>
+          <span class="hero-role-typed">
+            <span id="typed-text">Full-Stack Developer</span><span class="cursor"></span>
+          </span>
         </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">7.31</span>
-          <span class="hero-stat-label">CGPA</span>
+
+        <p class="hero-desc">
+          Computer Science undergraduate crafting full-stack MERN applications and real-time platforms like
+          <strong>UrbanPulse</strong> &amp; <strong>SafeTour360°</strong> with
+          <strong>React.js, Node.js, Express.js, Java, MySQL &amp; MongoDB</strong>.
+        </p>
+
+        <!-- Primary CTA + Social Links -->
+        <div class="hero-action-bar">
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="images/Rustam-Resume.pdf" data-open-resume class="btn btn-outline">
+              <i class="fas fa-file-pdf"></i> View Resume
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              <i class="fas fa-paper-plane"></i> Contact
+            </a>
+          </div>
+          <div class="hero-social-row">
+            <span class="hero-social-label">Connect</span>
+            <div class="hero-social-icons" aria-label="Social Links">
+              <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" class="hero-icon-link" aria-label="LinkedIn" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="hero-icon-link" aria-label="GitHub" title="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="https://x.com/home" target="_blank" rel="noopener" class="hero-icon-link" aria-label="Twitter" title="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="mailto:rustamali5896@gmail.com" class="hero-icon-link" aria-label="Email" title="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
         </div>
+
+        <!-- Clean 3-Stat KPI Bar -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" id="hero-proj-count">2</span>
+            <span class="hero-stat-label">MERN Projects</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">5</span>
+            <span class="hero-stat-label">Certifications</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">7.44</span>
+            <span class="hero-stat-label">B.Tech CGPA</span>
+          </div>
+        </div>
+
       </div>
 
-      <!-- CTA Buttons -->
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px;">
-        <a href="#projects"
-           style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;cursor:pointer;transition:all 0.25s;"
-           onmouseover="this.style.background='#1d4ed8';this.style.borderColor='#1d4ed8';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(37,99,235,0.35)'"
-           onmouseout="this.style.background='#2563eb';this.style.borderColor='#2563eb';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-          <i class="fas fa-rocket"></i> View Projects
-        </a>
-        <a href="images/Rustam-Resume.pdf" download="Rustam_Ali_Resume.pdf"
-           style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:transparent;color:#2563eb;border:2px solid #2563eb;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;cursor:pointer;transition:all 0.25s;"
-           onmouseover="this.style.background='#2563eb';this.style.color='#fff';this.style.transform='translateY(-2px)'"
-           onmouseout="this.style.background='transparent';this.style.color='#2563eb';this.style.transform='translateY(0)'">
-          <i class="fas fa-download"></i> Download Resume
-        </a>
-        <a href="#contact"
-           style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--bg2);color:var(--text);border:2px solid var(--border);border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;cursor:pointer;transition:all 0.25s;"
-           onmouseover="this.style.background='var(--bg3)';this.style.transform='translateY(-2px)'"
-           onmouseout="this.style.background='var(--bg2)';this.style.transform='translateY(0)'">
-          <i class="fas fa-paper-plane"></i> Contact Me
-        </a>
-      </div>
-
-      <!-- Social Links -->
-      <div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px;">
-        <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:99px;color:var(--text2);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:all 0.2s;"
-           onmouseover="this.style.background='#0077b5';this.style.color='#fff';this.style.borderColor='#0077b5';this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 16px rgba(0,119,181,0.35)'"
-           onmouseout="this.style.background='var(--bg2)';this.style.color='var(--text2)';this.style.borderColor='var(--border)';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:99px;color:var(--text2);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:all 0.2s;"
-           onmouseover="this.style.background='#24292e';this.style.color='#fff';this.style.borderColor='#24292e';this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 16px rgba(36,41,46,0.35)'"
-           onmouseout="this.style.background='var(--bg2)';this.style.color='var(--text2)';this.style.borderColor='var(--border)';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://x.com/home" target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:99px;color:var(--text2);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:all 0.2s;"
-           onmouseover="this.style.background='#1da1f2';this.style.color='#fff';this.style.borderColor='#1da1f2';this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 16px rgba(29,161,242,0.35)'"
-           onmouseout="this.style.background='var(--bg2)';this.style.color='var(--text2)';this.style.borderColor='var(--border)';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-          <i class="fab fa-twitter"></i> Twitter
-        </a>
-        <a href="mailto:rustamali5896@gmail.com"
-           style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--bg2);border:1px solid var(--border);border-radius:99px;color:var(--text2);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:all 0.2s;"
-           onmouseover="this.style.background='#ea4335';this.style.color='#fff';this.style.borderColor='#ea4335';this.style.transform='translateY(-3px)';this.style.boxShadow='0 6px 16px rgba(234,67,53,0.35)'"
-           onmouseout="this.style.background='var(--bg2)';this.style.color='var(--text2)';this.style.borderColor='var(--border)';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-          <i class="fas fa-envelope"></i> Email
-        </a>
+      <!-- RIGHT: Studio Profile Card -->
+      <div class="hero-image" data-aos="fade-left" data-aos-duration="850">
+        <div class="hero-img-ring-outer hero-profile-card">
+          <div class="hero-card-glow"></div>
+          <div class="hero-card-top">
+            <span class="hero-card-loc"><i class="fas fa-map-marker-alt"></i> Bhopal, India</span>
+            <span class="hero-card-year">Class of 2027</span>
+          </div>
+          <div class="hero-card-photo">
+            <img src="images/Rustam.jpg" alt="Rustam Ali" />
+            <div class="hero-card-photo-fade"></div>
+            <div class="hero-card-caption">
+              <strong>Rustam Ali</strong>
+              <span>Full-Stack MERN &amp; Java Developer</span>
+            </div>
+          </div>
+          <div class="hero-card-stack">
+            <span>React.js</span>
+            <span>Node.js</span>
+            <span>Java</span>
+            <span>MongoDB</span>
+          </div>
+        </div>
       </div>
 
     </div>
-
-    <!-- Hero Image -->
-    <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
-      <div style="position:relative;width:320px;height:320px;flex-shrink:0;margin:60px 40px;">
-
-        <!-- Outer rotating dashed ring -->
-        <div style="position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(37,99,235,0.25);animation:spin-slow 20s linear infinite;"></div>
-
-        <!-- Gradient ring -->
-        <div style="position:absolute;inset:-5px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);padding:3px;">
-          <div style="width:100%;height:100%;border-radius:50%;background:var(--bg);"></div>
-        </div>
-
-        <!-- Profile image -->
-        <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 16px 48px rgba(37,99,235,0.22);">
-          <img src="images/Rustam.jpg" alt="Rustam Ali"
-               style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
-        </div>
-
-        <!-- Badge TOP-RIGHT: Java -->
-        <div style="position:absolute;top:-10px;right:-10px;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:0.78rem;font-weight:700;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.1);animation:float-badge 3s ease-in-out infinite;white-space:nowrap;z-index:2;">
-          <span style="width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#e76f00,#f59e0b);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i class="fab fa-java" style="color:#fff;font-size:0.9rem;"></i>
-          </span>
-          Java
-        </div>
-
-        <!-- Badge BOTTOM-RIGHT: Web Dev -->
-        <div style="position:absolute;bottom:-10px;right:-10px;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:0.78rem;font-weight:700;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.1);animation:float-badge 3s ease-in-out infinite;animation-delay:1.5s;white-space:nowrap;z-index:2;">
-          <span style="width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i class="fas fa-laptop-code" style="color:#fff;font-size:0.75rem;"></i>
-          </span>
-          Web Dev
-        </div>
-
-        <!-- Badge BOTTOM-LEFT: CGPA -->
-        <div style="position:absolute;bottom:-10px;left:-10px;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:0.78rem;font-weight:700;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.1);animation:float-badge 3s ease-in-out infinite;animation-delay:0.8s;white-space:nowrap;z-index:2;">
-          <span style="width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#16a34a,#22c55e);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i class="fas fa-star" style="color:#fff;font-size:0.72rem;"></i>
-          </span>
-          CGPA 7.31
-        </div>
-
-      </div>
-    </div>
-
   </section>
 
   <!-- ========== ABOUT ========== -->
@@ -216,133 +185,194 @@
       <div class="section-header" data-aos="fade-up">
         <h2>About <span class="highlight">Me</span></h2>
         <div class="section-line"></div>
-        <p>Get to know me better</p>
+        <p>Academic foundation, engineering mindset &amp; full-stack craft</p>
       </div>
-
       <div class="about-pro-grid">
 
-        <!-- LEFT: Image Column -->
+        <!-- Left: Studio 3D Portrait Showcase + Profile Bento Box -->
         <div class="about-pro-left" data-aos="fade-right" data-aos-delay="100">
-          <div class="about-img-container">
-            <!-- Main image -->
-            <div class="about-img-frame">
-              <img src="images/Rustam.jpg" alt="Rustam Ali" />
-            </div>
-            <!-- Experience card -->
-            <div class="about-img-card card-tl">
-              <i class="fas fa-code"></i>
-              <div>
-                <strong>Web Dev</strong>
-                <span>HTML · CSS · JS</span>
+          <div class="about-img-container" id="aboutCard3D">
+            <div class="about-card-glow" aria-hidden="true"></div>
+            <div class="about-card-tilt">
+              <div class="about-card-flipper">
+
+                <!-- FRONT FACE -->
+                <div class="about-card-face about-card-front">
+                  <div class="about-img-frame">
+                    <img src="images/Rustam.jpg" alt="Rustam Ali — B.Tech CSIT Undergraduate" />
+                    <div class="about-card-glare" aria-hidden="true"></div>
+                    <span class="about-photo-badge">
+                      <i class="fas fa-graduation-cap" aria-hidden="true"></i> Class of 2027 &middot; SIRT
+                    </span>
+                    <button type="button" class="about-flip-hint" aria-label="Flip portrait card for quick summary" aria-expanded="false" title="Flip card for snapshot">
+                      <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                    </button>
+                    <div class="about-img-overlay">
+                      <div class="about-overlay-text">
+                        <strong>Rustam Ali</strong>
+                        <span>Full-Stack MERN &amp; Java Developer</span>
+                      </div>
+                      <span class="about-overlay-cgpa">CGPA 7.44</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="about-card-face about-card-back">
+                  <div class="about-back-head">
+                    <div class="about-back-avatar">
+                      <img src="images/Rustam.jpg" alt="Rustam Ali" />
+                    </div>
+                    <div class="about-back-title">
+                      <strong>Rustam Ali</strong>
+                      <span>Software &amp; Full-Stack Developer</span>
+                    </div>
+                    <button type="button" class="about-flip-hint back" aria-label="Flip back to portrait photo" title="Back to photo">
+                      <i class="fas fa-undo-alt" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <p class="about-back-summary">
+                    B.Tech CSIT undergraduate focused on scalable MERN applications, clean REST APIs, and core Java &amp; DSA problem solving.
+                  </p>
+                  <ul class="about-back-list">
+                    <li class="ab-teal"><span class="ab-icon"><i class="fas fa-layer-group"></i></span><span><strong>Stack:</strong> React, Node, Express, MongoDB, MySQL</span></li>
+                    <li class="ab-blush"><span class="ab-icon"><i class="fas fa-laptop-code"></i></span><span><strong>Projects:</strong> UrbanPulse &amp; SafeTour360&deg;</span></li>
+                    <li class="ab-cyan"><span class="ab-icon"><i class="fas fa-trophy"></i></span><span><strong>Hackathons:</strong> INNOVIK 6.0 &amp; KLEOS 4.0</span></li>
+                    <li class="ab-amber"><span class="ab-icon"><i class="fas fa-university"></i></span><span><strong>Institute:</strong> SIRT Bhopal (CGPA 7.44)</span></li>
+                  </ul>
+                  <div class="about-back-actions">
+                    <a href="images/Rustam-Resume.pdf" data-open-resume class="btn btn-sm btn-primary">
+                      <i class="fas fa-file-pdf"></i> Resume
+                    </a>
+                    <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                      <i class="fab fa-github"></i> GitHub
+                    </a>
+                  </div>
+                </div>
+
               </div>
             </div>
-            <!-- CGPA card -->
-            <div class="about-img-card card-br">
-              <i class="fas fa-graduation-cap"></i>
-              <div>
-                <strong>CGPA 7.31</strong>
-                <span>B.Tech CSIT</span>
+          </div>
+
+          <div class="about-quick-meta">
+            <div class="about-meta-cell qm-teal">
+              <span class="about-meta-icon"><i class="fas fa-map-marker-alt"></i></span>
+              <div class="about-meta-copy">
+                <span class="about-meta-k">Location</span>
+                <strong>Bhopal, M.P.</strong>
+              </div>
+            </div>
+            <div class="about-meta-cell qm-blush">
+              <span class="about-meta-icon"><i class="fas fa-graduation-cap"></i></span>
+              <div class="about-meta-copy">
+                <span class="about-meta-k">Degree</span>
+                <strong>B.Tech CSIT &rsquo;27</strong>
+              </div>
+            </div>
+            <div class="about-meta-cell qm-cyan">
+              <span class="about-meta-icon"><i class="fas fa-language"></i></span>
+              <div class="about-meta-copy">
+                <span class="about-meta-k">Languages</span>
+                <strong>English &middot; Hindi</strong>
+              </div>
+            </div>
+            <div class="about-meta-cell qm-emerald">
+              <span class="about-meta-icon"><span class="about-avail-dot"></span></span>
+              <div class="about-meta-copy">
+                <span class="about-meta-k">Availability</span>
+                <strong class="about-meta-avail">Open to Roles</strong>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT: Content Column -->
+        <!-- Right: Editorial Bio + Structured Stack & Metrics -->
         <div class="about-pro-right" data-aos="fade-left" data-aos-delay="200">
-
-          <!-- Tag -->
-          <div class="about-pro-tag">
-            <i class="fas fa-user-circle"></i> Who Am I?
+          <div class="about-pro-eyebrow">
+            <i class="fas fa-code" aria-hidden="true"></i> Profile Overview
           </div>
-
-          <h3 class="about-pro-title">
-            Passionate Developer &amp;<br/>Problem Solver
-          </h3>
-
+          <h3 class="about-pro-title">Turning Ideas Into <span class="highlight">Reliable,<br/>Scalable</span> Software</h3>
           <p class="about-pro-desc">
-            I'm <strong>Rustam Ali</strong>, a B.Tech Computer Science &amp; Information Technology
-            student at <strong>SIRT Bhopal</strong>. I have a strong passion for
-            <strong>Web Development</strong> and <strong>Software Development</strong>,
-            and I love turning ideas into real, working digital products.
+            I&rsquo;m <strong>Rustam Ali</strong>, pursuing a B.Tech in Computer Science &amp; Information Technology
+            (<strong>CGPA: 7.44/10</strong>) at <strong>Sagar Institute of Research &amp; Technology (SIRT), Bhopal</strong>.
+            My core engineering foundation spans <strong>Java, Data Structures &amp; Algorithms, OOP</strong>, and structured database design.
+          </p>
+          <p class="about-pro-desc">
+            From crafting responsive <strong>React.js</strong> interfaces to engineering RESTful <strong>Node.js &amp; Express.js</strong>
+            backends backed by <strong>MongoDB &amp; MySQL</strong>, I focus on shipping practical real-time platforms&mdash;including
+            <strong>UrbanPulse</strong> and <strong>SafeTour360&deg;</strong>, alongside rapid prototypes built at
+            <strong>INNOVIK 6.0</strong> and <strong>KLEOS 4.0</strong>.
           </p>
 
-          <p class="about-pro-desc">
-            I believe in writing clean, efficient code and building user-friendly experiences.
-            My goal is to secure a great placement and grow as a developer while contributing
-            to impactful, real-world projects.
-          </p>
-
-          <!-- What I'm learning -->
           <div class="about-learning">
-            <h4><i class="fas fa-bolt"></i> Currently Learning</h4>
+            <div class="about-learning-head">
+              <h4><i class="fas fa-cubes" aria-hidden="true"></i> Core Engineering Focus</h4>
+              <span class="about-learning-pill">MERN &middot; Java &middot; Data &middot; AI</span>
+            </div>
             <div class="about-learning-grid">
-              <div class="about-learn-item">
-                <div class="about-learn-icon" style="background:linear-gradient(135deg,#e34f26,#f97316);">
-                  <i class="fab fa-html5"></i>
+              <div class="about-learn-item af-teal">
+                <div class="about-learn-icon"><i class="fab fa-react"></i></div>
+                <div class="about-learn-copy">
+                  <strong>React &amp; Node</strong>
+                  <span>MERN Stack</span>
                 </div>
-                <span>Web Development</span>
               </div>
-              <div class="about-learn-item">
-                <div class="about-learn-icon" style="background:linear-gradient(135deg,#e76f00,#f59e0b);">
-                  <i class="fab fa-java"></i>
+              <div class="about-learn-item af-blush">
+                <div class="about-learn-icon"><i class="fab fa-java"></i></div>
+                <div class="about-learn-copy">
+                  <strong>Java &amp; DSA</strong>
+                  <span>Core CS &amp; OOP</span>
                 </div>
-                <span>Java &amp; OOPs</span>
               </div>
-              <div class="about-learn-item">
-                <div class="about-learn-icon" style="background:linear-gradient(135deg,#2563eb,#7c3aed);">
-                  <i class="fas fa-sitemap"></i>
+              <div class="about-learn-item af-cyan">
+                <div class="about-learn-icon"><i class="fas fa-database"></i></div>
+                <div class="about-learn-copy">
+                  <strong>MySQL &amp; MongoDB</strong>
+                  <span>Data Layer</span>
                 </div>
-                <span>DSA</span>
               </div>
-              <div class="about-learn-item">
-                <div class="about-learn-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">
-                  <i class="fas fa-database"></i>
+              <div class="about-learn-item af-amber">
+                <div class="about-learn-icon"><i class="fas fa-robot"></i></div>
+                <div class="about-learn-copy">
+                  <strong>Python &amp; GenAI</strong>
+                  <span>AI Workflows</span>
                 </div>
-                <span>SQL &amp; DBMS</span>
               </div>
             </div>
           </div>
 
-          <!-- Stats row -->
           <div class="about-pro-stats">
-            <div class="about-pro-stat">
-              <span class="about-pro-num">3+</span>
-              <span class="about-pro-label">Projects</span>
+            <div class="about-pro-stat st-teal">
+              <span class="about-pro-num" id="about-proj-count">2</span>
+              <span class="about-pro-label">MERN Projects</span>
             </div>
-            <div class="about-pro-divider"></div>
-            <div class="about-pro-stat">
-              <span class="about-pro-num" id="about-cert-count">2+</span>
+            <div class="about-pro-stat st-blush">
+              <span class="about-pro-num" id="about-cert-count">5</span>
               <span class="about-pro-label">Certifications</span>
             </div>
-            <div class="about-pro-divider"></div>
-            <div class="about-pro-stat">
-              <span class="about-pro-num">7.31</span>
-              <span class="about-pro-label">CGPA</span>
+            <div class="about-pro-stat st-cyan">
+              <span class="about-pro-num">2</span>
+              <span class="about-pro-label">Hackathons</span>
             </div>
-            <div class="about-pro-divider"></div>
-            <div class="about-pro-stat">
-              <span class="about-pro-num">2027</span>
-              <span class="about-pro-label">Graduating</span>
+            <div class="about-pro-stat st-amber">
+              <span class="about-pro-num">7.44</span>
+              <span class="about-pro-label">B.Tech CGPA</span>
             </div>
           </div>
 
-          <!-- CTA -->
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
-            <a href="images/Rustam-Resume.pdf" download="Rustam_Ali_Resume.pdf"
-               style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:#2563eb;color:#fff;border:2px solid #2563eb;border-radius:10px;font-weight:700;font-size:0.92rem;text-decoration:none;transition:all 0.25s;"
-               onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(37,99,235,0.35)'"
-               onmouseout="this.style.background='#2563eb';this.style.transform='translateY(0)';this.style.boxShadow='none'">
-              <i class="fas fa-download"></i> Download Resume
+          <div class="about-cta-row">
+            <a href="images/Rustam-Resume.pdf" data-open-resume class="btn btn-primary">
+              <i class="fas fa-file-pdf"></i> View Resume
             </a>
-            <a href="#contact"
-               style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:transparent;color:#2563eb;border:2px solid #2563eb;border-radius:10px;font-weight:700;font-size:0.92rem;text-decoration:none;transition:all 0.25s;"
-               onmouseover="this.style.background='#2563eb';this.style.color='#fff';this.style.transform='translateY(-2px)'"
-               onmouseout="this.style.background='transparent';this.style.color='#2563eb';this.style.transform='translateY(0)'">
+            <a href="images/Rustam-Resume.pdf" download="Rustam_Ali_Resume.pdf" class="btn btn-outline">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+            <a href="#contact" class="btn btn-ghost">
               <i class="fas fa-paper-plane"></i> Let's Talk
             </a>
           </div>
-
         </div>
+
       </div>
     </div>
   </section>
@@ -356,142 +386,144 @@
         <p>Technologies and tools I work with</p>
       </div>
 
-      <!-- Tech Icon Cards Row -->
       <div class="skills-icon-row" data-aos="fade-up" data-aos-delay="100">
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap html"><i class="fab fa-html5"></i></div>
-          <span>HTML5</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap css"><i class="fab fa-css3-alt"></i></div>
-          <span>CSS3</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap js"><i class="fab fa-js-square"></i></div>
-          <span>JavaScript</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap java"><i class="fab fa-java"></i></div>
-          <span>Java</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap git"><i class="fab fa-git-alt"></i></div>
-          <span>Git</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap github"><i class="fab fa-github"></i></div>
-          <span>GitHub</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap sql"><i class="fas fa-database"></i></div>
-          <span>SQL</span>
-        </div>
-        <div class="skill-icon-card">
-          <div class="skill-icon-wrap vscode"><i class="fas fa-code"></i></div>
-          <span>VS Code</span>
-        </div>
+        <div class="skill-icon-card tech-html"><div class="skill-icon-wrap"><i class="fab fa-html5"></i></div><span>HTML5</span></div>
+        <div class="skill-icon-card tech-css"><div class="skill-icon-wrap"><i class="fab fa-css3-alt"></i></div><span>CSS3</span></div>
+        <div class="skill-icon-card tech-js"><div class="skill-icon-wrap"><i class="fab fa-js-square"></i></div><span>JavaScript</span></div>
+        <div class="skill-icon-card tech-react"><div class="skill-icon-wrap"><i class="fab fa-react"></i></div><span>React.js</span></div>
+        <div class="skill-icon-card tech-node"><div class="skill-icon-wrap"><i class="fab fa-node-js"></i></div><span>Node.js</span></div>
+        <div class="skill-icon-card tech-express"><div class="skill-icon-wrap"><i class="fas fa-server"></i></div><span>Express.js</span></div>
+        <div class="skill-icon-card tech-java"><div class="skill-icon-wrap"><i class="fab fa-java"></i></div><span>Java</span></div>
+        <div class="skill-icon-card tech-python"><div class="skill-icon-wrap"><i class="fab fa-python"></i></div><span>Python</span></div>
+        <div class="skill-icon-card tech-mysql"><div class="skill-icon-wrap"><i class="fas fa-database"></i></div><span>MySQL</span></div>
+        <div class="skill-icon-card tech-mongo"><div class="skill-icon-wrap"><i class="fas fa-leaf"></i></div><span>MongoDB</span></div>
+        <div class="skill-icon-card tech-git"><div class="skill-icon-wrap"><i class="fab fa-git-alt"></i></div><span>Git</span></div>
+        <div class="skill-icon-card tech-github"><div class="skill-icon-wrap"><i class="fab fa-github"></i></div><span>GitHub</span></div>
       </div>
 
-      <!-- Skills Detail Grid -->
       <div class="skills-detail-grid">
 
-        <!-- Technical Skills -->
-        <div class="skill-pro-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="skill-pro-card sk-web" data-aos="fade-up" data-aos-delay="100">
           <div class="skill-pro-header">
-            <div class="skill-pro-icon"><i class="fas fa-laptop-code"></i></div>
-            <h3>Technical Skills</h3>
+            <div class="skill-pro-title-wrap">
+              <div class="skill-pro-icon"><i class="fas fa-laptop-code"></i></div>
+              <div>
+                <h3>Web &amp; Full-Stack</h3>
+                <span class="skill-pro-sub">Frontend &amp; Backend Engineering</span>
+              </div>
+            </div>
+            <span class="skill-pro-pill">5 Skills</span>
           </div>
           <div class="skill-item">
-            <div class="skill-info"><span><i class="fab fa-html5" style="color:#e34f26;"></i> HTML &amp; CSS</span><span class="skill-pct">85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            <div class="skill-info"><span><i class="fab fa-html5"></i>HTML5 &amp; CSS3</span><span class="skill-pct">88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
           </div>
           <div class="skill-item">
-            <div class="skill-info"><span><i class="fab fa-js-square" style="color:#c9a800;"></i> JavaScript</span><span class="skill-pct">70%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fab fa-java" style="color:#e76f00;"></i> Java (Core + OOPs)</span><span class="skill-pct">75%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fas fa-sitemap" style="color:var(--primary);"></i> DSA</span><span class="skill-pct">65%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fas fa-database" style="color:#336791;"></i> SQL</span><span class="skill-pct">70%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-          </div>
-        </div>
-
-        <!-- Dev Tools -->
-        <div class="skill-pro-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="skill-pro-header">
-            <div class="skill-pro-icon tools"><i class="fas fa-tools"></i></div>
-            <h3>Dev Tools &amp; Tech</h3>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fab fa-git-alt" style="color:#f05032;"></i> Git &amp; GitHub</span><span class="skill-pct">75%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fas fa-code" style="color:#007acc;"></i> VS Code</span><span class="skill-pct">85%</span></div>
-            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span><i class="fas fa-mobile-alt" style="color:var(--secondary);"></i> Responsive Design</span><span class="skill-pct">80%</span></div>
+            <div class="skill-info"><span><i class="fab fa-js-square"></i>JavaScript (ES6+)</span><span class="skill-pct">80%</span></div>
             <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
           </div>
           <div class="skill-item">
-            <div class="skill-info"><span><i class="fab fa-github" style="color:var(--text);"></i> Version Control</span><span class="skill-pct">75%</span></div>
+            <div class="skill-info"><span><i class="fab fa-react"></i>React.js</span><span class="skill-pct">76%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="76"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fab fa-node-js"></i>Node.js &amp; Express.js</span><span class="skill-pct">74%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="74"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fas fa-plug"></i>REST APIs</span><span class="skill-pct">75%</span></div>
             <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
           </div>
         </div>
 
-        <!-- Core CS Concepts -->
-        <div class="skill-pro-card core-cs-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="skill-pro-card sk-data" data-aos="fade-up" data-aos-delay="200">
           <div class="skill-pro-header">
-            <div class="skill-pro-icon core"><i class="fas fa-brain"></i></div>
-            <h3>Core CS Concepts</h3>
+            <div class="skill-pro-title-wrap">
+              <div class="skill-pro-icon"><i class="fas fa-database"></i></div>
+              <div>
+                <h3>Languages, DB &amp; AI</h3>
+                <span class="skill-pro-sub">Backend, Data &amp; Generative AI</span>
+              </div>
+            </div>
+            <span class="skill-pro-pill">5 Skills</span>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fab fa-java"></i>Java (Core + OOP)</span><span class="skill-pct">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fas fa-database"></i>MySQL &amp; MongoDB</span><span class="skill-pct">76%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="76"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fab fa-python"></i>Python (Learning)</span><span class="skill-pct">58%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="58"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fas fa-robot"></i>Prompt Engg &amp; GenAI</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span><i class="fab fa-git-alt"></i>Git &amp; GitHub</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-pro-card core-cs-card sk-core" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-pro-header">
+            <div class="skill-pro-title-wrap">
+              <div class="skill-pro-icon"><i class="fas fa-brain"></i></div>
+              <div>
+                <h3>Core CS &amp; AI</h3>
+                <span class="skill-pro-sub">Computer Science Foundations</span>
+              </div>
+            </div>
+            <span class="skill-pro-pill">5 Pillars</span>
           </div>
           <div class="core-cs-list">
             <div class="core-cs-item">
-              <div class="core-cs-left"><div class="core-cs-dot oops"></div><span>Object Oriented Programming</span></div>
-              <span class="core-cs-badge">OOPs</span>
+              <div class="core-cs-left"><div class="core-cs-dot"></div><span>Object-Oriented Programming</span></div>
+              <span class="core-cs-badge">OOP</span>
             </div>
             <div class="core-cs-item">
-              <div class="core-cs-left"><div class="core-cs-dot dsa"></div><span>Data Structures &amp; Algorithms</span></div>
+              <div class="core-cs-left"><div class="core-cs-dot"></div><span>Data Structures &amp; Algorithms</span></div>
               <span class="core-cs-badge">DSA</span>
             </div>
             <div class="core-cs-item">
-              <div class="core-cs-left"><div class="core-cs-dot dbms"></div><span>Database Management System</span></div>
+              <div class="core-cs-left"><div class="core-cs-dot"></div><span>Database Management Systems</span></div>
               <span class="core-cs-badge">DBMS</span>
             </div>
             <div class="core-cs-item">
-              <div class="core-cs-left"><div class="core-cs-dot os"></div><span>Operating System Basics</span></div>
+              <div class="core-cs-left"><div class="core-cs-dot"></div><span>Operating Systems</span></div>
               <span class="core-cs-badge">OS</span>
             </div>
             <div class="core-cs-item">
-              <div class="core-cs-left"><div class="core-cs-dot net"></div><span>Computer Networking</span></div>
-              <span class="core-cs-badge">CN</span>
+              <div class="core-cs-left"><div class="core-cs-dot"></div><span>Generative AI &amp; GitHub Copilot</span></div>
+              <span class="core-cs-badge">GenAI</span>
             </div>
           </div>
         </div>
 
-        <!-- Soft Skills -->
-        <div class="skill-pro-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="skill-pro-card sk-tools" data-aos="fade-up" data-aos-delay="400">
           <div class="skill-pro-header">
-            <div class="skill-pro-icon soft"><i class="fas fa-users"></i></div>
-            <h3>Soft Skills</h3>
+            <div class="skill-pro-title-wrap">
+              <div class="skill-pro-icon"><i class="fas fa-tools"></i></div>
+              <div>
+                <h3>Tools &amp; Soft Skills</h3>
+                <span class="skill-pro-sub">Workflow &amp; Team Strengths</span>
+              </div>
+            </div>
+            <span class="skill-pro-pill">8 Skills</span>
           </div>
           <div class="soft-pro-grid">
-            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-comments"></i></div><span>Communication</span></div>
+            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-code"></i></div><span>VS Code</span></div>
+            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-terminal"></i></div><span>Copilot</span></div>
+            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-file-excel"></i></div><span>MS Excel</span></div>
+            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-briefcase"></i></div><span>MS Office</span></div>
             <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-puzzle-piece"></i></div><span>Problem Solving</span></div>
-            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-lightbulb"></i></div><span>Critical Thinking</span></div>
             <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-users-cog"></i></div><span>Teamwork</span></div>
-            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-clock"></i></div><span>Time Management</span></div>
-            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-sync-alt"></i></div><span>Adaptability</span></div>
-            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-pen"></i></div><span>Writing</span></div>
             <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-star"></i></div><span>Leadership</span></div>
+            <div class="soft-pro-item"><div class="soft-pro-icon"><i class="fas fa-comments"></i></div><span>Communication</span></div>
           </div>
         </div>
 
@@ -505,102 +537,128 @@
       <div class="section-header" data-aos="fade-up">
         <h2>My <span class="highlight">Projects</span></h2>
         <div class="section-line"></div>
-        <p>Real-world projects I've built</p>
+        <p>Tap any project card to explore architecture, features &amp; tech stack</p>
       </div>
-      <div class="projects-grid">
+      <div class="projects-toolbar" data-aos="fade-up">
+        <span class="projects-count-pill">
+          <i class="fas fa-layer-group"></i> Total Projects: <strong id="projects-count">2</strong>
+        </span>
+        <button type="button" id="toggleAddProjectBtn" class="btn btn-outline btn-sm" aria-expanded="false" aria-controls="addProjectBox">
+          <i class="fas fa-plus"></i> Add New Project
+        </button>
+      </div>
 
-        <!-- Project 1 -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="projects-grid" id="projects-grid">
+
+        <div class="project-card" data-project="urban-pulse" tabindex="0" role="button" aria-label="Open UrbanPulse Detector Smart City Environmental Command details" data-aos="fade-up" data-aos-delay="100">
           <div class="project-img">
-            <img src="images/safety.png" alt="Smart Tourist Safety Monitoring" />
+            <span class="project-badge-float">Full-Stack MERN</span>
+            <img src="images/urbanpulse.png" alt="UrbanPulse Detector — Smart City Environmental Command" />
             <div class="project-overlay">
-              <a href="#" class="btn btn-sm">Live Demo</a>
-              <a href="#" class="btn btn-sm btn-outline-white">GitHub</a>
+              <button type="button" class="btn btn-sm btn-primary" data-open-project="urban-pulse"><i class="fas fa-expand-alt"></i> View Details</button>
+              <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="btn btn-sm btn-outline-white"><i class="fab fa-github"></i> GitHub</a>
             </div>
           </div>
           <div class="project-info">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            </div>
-            <h3>Smart Tourist Safety Monitoring 360°</h3>
-            <p>A smart travel-safety system designed to protect tourists through real-time monitoring, location tracking, and instant emergency support.</p>
+            <div class="project-tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>3D Safe Map</span></div>
+            <h3>UrbanPulse — Smart City Environmental Command</h3>
+            <p>Full-stack MERN smart city &amp; eco-community platform helping newcomers and travelers check live AQI, safe outdoor hours, 3D low-exposure routes, and claim Eco-Coins for planting trees.</p>
             <ul class="project-features">
-              <li><i class="fas fa-check-circle"></i> Real-time location tracking</li>
-              <li><i class="fas fa-check-circle"></i> Emergency alert system</li>
-              <li><i class="fas fa-check-circle"></i> Safety dashboard</li>
+              <li><i class="fas fa-check-circle"></i> Live AQI, Safe Outdoor Timing &amp; 3D Safe Map</li>
+              <li><i class="fas fa-check-circle"></i> Tree-Planting Snap Rewards: Earn &amp; claim Eco-Coins</li>
+              <li><i class="fas fa-check-circle"></i> Citizen Clean-City Community &amp; What-If AI Sim</li>
             </ul>
+            <div class="project-card-foot">
+              <span class="project-date"><i class="fas fa-calendar-alt"></i> Apr 2026 – Jun 2026</span>
+              <span class="project-tap-hint">Tap for details <i class="fas fa-arrow-right"></i></span>
+            </div>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-card" data-project="safe-tourist-360" tabindex="0" role="button" aria-label="Open SafeTour360° Smart Tourist Safety Monitoring System details" data-aos="fade-up" data-aos-delay="180">
           <div class="project-img">
-            <img src="images/urban.png" alt="Urban Pulse Detector" />
+            <span class="project-badge-float">Full-Stack MERN</span>
+            <img src="images/safetour360.jpg" alt="SafeTour360° — Smart Tourist Safety Monitoring System" />
             <div class="project-overlay">
-              <a href="#" class="btn btn-sm">Live Demo</a>
-              <a href="#" class="btn btn-sm btn-outline-white">GitHub</a>
+              <button type="button" class="btn btn-sm btn-primary" data-open-project="safe-tourist-360"><i class="fas fa-expand-alt"></i> View Details</button>
+              <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="btn btn-sm btn-outline-white"><i class="fab fa-github"></i> GitHub</a>
             </div>
           </div>
           <div class="project-info">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            </div>
-            <h3>Urban Pulse Detector</h3>
-            <p>A smart public-density and weather awareness system that helps users decide when it's safe to travel and encourages better environmental awareness.</p>
+            <div class="project-tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span></div>
+            <h3>SafeTour360° — Smart Tourist Safety</h3>
+            <p>Full-stack MERN safety platform featuring tamper-proof Digital Tourist IDs, live AI geo-fencing, real-time Command HUD zone telemetry, and instant SOS dispatch.</p>
             <ul class="project-features">
-              <li><i class="fas fa-check-circle"></i> Crowd density analysis</li>
-              <li><i class="fas fa-check-circle"></i> Weather integration</li>
-              <li><i class="fas fa-check-circle"></i> Travel safety score</li>
+              <li><i class="fas fa-check-circle"></i> Live AI geo-fencing &amp; Command HUD telemetry</li>
+              <li><i class="fas fa-check-circle"></i> Tamper-proof Digital Tourist ID &amp; SOS dispatch</li>
+              <li><i class="fas fa-check-circle"></i> Multilingual MERN UI (22+ languages) &amp; HelpAI</li>
             </ul>
+            <div class="project-card-foot">
+              <span class="project-date"><i class="fas fa-calendar-alt"></i> Dec 2025 – Mar 2026</span>
+              <span class="project-tap-hint">Tap for details <i class="fas fa-arrow-right"></i></span>
+            </div>
           </div>
         </div>
 
-        <!-- Project 3 -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="project-img">
-            <img src="images/chair.png" alt="FurniCraft" />
-            <div class="project-overlay">
-              <a href="#" class="btn btn-sm">Live Demo</a>
-              <a href="#" class="btn btn-sm btn-outline-white">GitHub</a>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            </div>
-            <h3>FurniCraft</h3>
-            <p>Delivering modern, stylish, and comfortable furniture designed to elevate every home. A fully responsive e-commerce UI.</p>
-            <ul class="project-features">
-              <li><i class="fas fa-check-circle"></i> Product catalog</li>
-              <li><i class="fas fa-check-circle"></i> Responsive design</li>
-              <li><i class="fas fa-check-circle"></i> Modern UI/UX</li>
-            </ul>
-          </div>
-        </div>
+      </div>
 
-        <!-- Project 4 – AI Healthcare -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-          <div class="project-img project-img-placeholder">
-            <div class="placeholder-icon"><i class="fas fa-heartbeat"></i></div>
-            <div class="project-overlay">
-              <a href="#" class="btn btn-sm">Live Demo</a>
-              <a href="#" class="btn btn-sm btn-outline-white">GitHub</a>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            </div>
-            <h3>AI Healthcare Website</h3>
-            <p>A smart platform that helps users track medical history, diet plans, and get AI-based health suggestions.</p>
-            <ul class="project-features">
-              <li><i class="fas fa-check-circle"></i> Health dashboard</li>
-              <li><i class="fas fa-check-circle"></i> AI assistant</li>
-              <li><i class="fas fa-check-circle"></i> Medical history tracking</li>
-            </ul>
-          </div>
+      <!-- Add New Project Form -->
+      <div class="add-project-box" id="addProjectBox">
+        <div class="add-project-head">
+          <h3><i class="fas fa-folder-plus"></i> Add New Project</h3>
+          <button type="button" id="closeAddProjectBtn" class="pf-modal-close" aria-label="Close add project form">
+            <i class="fas fa-times"></i>
+          </button>
         </div>
-
+        <form id="addProjectForm" class="add-project-form" novalidate>
+          <div class="form-group">
+            <label for="proj-title">Project Title *</label>
+            <input type="text" id="proj-title" placeholder="e.g. Smart Expense Tracker" required />
+          </div>
+          <div class="form-group">
+            <label for="proj-category">Category / Badge</label>
+            <input type="text" id="proj-category" placeholder="e.g. Full-Stack App" />
+          </div>
+          <div class="form-group">
+            <label for="proj-date">Timeline / Date</label>
+            <input type="text" id="proj-date" placeholder="e.g. Jul 2026 – Aug 2026" />
+          </div>
+          <div class="form-group">
+            <label for="proj-icon-select">Preview Icon</label>
+            <select id="proj-icon-select">
+              <option value="fas fa-laptop-code">💻 Web / Full-Stack</option>
+              <option value="fas fa-shield-alt">🛡️ Security / Safety</option>
+              <option value="fas fa-robot">🤖 AI / Automation</option>
+              <option value="fas fa-database">🗄️ Backend / Database</option>
+              <option value="fas fa-mobile-alt">📱 Responsive / Mobile</option>
+              <option value="fas fa-cloud">☁️ Cloud / API</option>
+              <option value="fas fa-chart-line">📊 Analytics / Dashboard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="proj-tags">Tech Stack (comma separated) *</label>
+            <input type="text" id="proj-tags" placeholder="e.g. React.js, Node.js, MongoDB" required />
+          </div>
+          <div class="form-group">
+            <label for="proj-github">GitHub / Live URL</label>
+            <input type="url" id="proj-github" placeholder="https://github.com/RUSTAM5896/your-repo" />
+          </div>
+          <div class="form-group full">
+            <label for="proj-desc">Description *</label>
+            <textarea id="proj-desc" rows="3" placeholder="Briefly describe what this project solves and how it works..." required></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="proj-features">Key Features (comma separated)</label>
+            <input type="text" id="proj-features" placeholder="e.g. JWT auth, Real-time dashboard, RESTful APIs" />
+          </div>
+          <div class="add-project-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus-circle"></i> Save &amp; Add Project
+            </button>
+            <button type="button" id="cancelAddProjectBtn" class="btn btn-ghost">Cancel</button>
+            <span id="proj-form-status" class="proj-form-status"></span>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -613,159 +671,103 @@
         <div class="section-line"></div>
         <p>My journey, projects &amp; growth so far</p>
       </div>
-
       <div class="exp-wrapper">
 
-        <!-- Left: Timeline -->
         <div class="exp-timeline">
-
-          <!-- Item 1 -->
-          <div class="exp-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="exp-item ex-active" data-aos="fade-up" data-aos-delay="100">
             <div class="exp-item-left">
-              <div class="exp-icon">
-                <i class="fas fa-code"></i>
-              </div>
+              <div class="exp-icon"><i class="fas fa-code"></i></div>
               <div class="exp-line"></div>
             </div>
             <div class="exp-card">
               <div class="exp-card-header">
                 <div>
                   <span class="exp-status active"><span class="exp-pulse"></span> Currently Active</span>
-                  <h3>Aspiring Web &amp; Software Developer</h3>
-                  <p class="exp-org"><i class="fas fa-briefcase"></i> Self-Learning &amp; Personal Projects</p>
+                  <h3>Full-Stack &amp; Software Developer</h3>
+                  <p class="exp-org"><i class="fas fa-briefcase"></i> Personal Projects &amp; Competitive Hackathons</p>
                 </div>
-                <span class="exp-year">2026 – Present</span>
+                <span class="exp-year">2025 – Present</span>
               </div>
-              <p class="exp-desc">Building real-world projects and continuously improving skills in Web Development and Software Development. Actively preparing for placements and internship opportunities.</p>
+              <p class="exp-desc">Architecting full-stack MERN applications with React.js, Node.js, Express.js, MongoDB, and MySQL while strengthening DSA &amp; OOP fundamentals in Java.</p>
               <div class="exp-achievements">
-                <div class="exp-achievement">
-                  <i class="fas fa-trophy"></i>
-                  <span>Built 3+ real-world web projects</span>
-                </div>
-                <div class="exp-achievement">
-                  <i class="fas fa-trophy"></i>
-                  <span>Completed Java & DSA training</span>
-                </div>
-                <div class="exp-achievement">
-                  <i class="fas fa-trophy"></i>
-                  <span>Earned 2 professional certifications</span>
-                </div>
+                <div class="exp-achievement"><i class="fas fa-trophy"></i><span>Built UrbanPulse &amp; SafeTour360° full-stack MERN platforms</span></div>
+                <div class="exp-achievement"><i class="fas fa-trophy"></i><span>Engineered RESTful APIs, 3D telemetry maps &amp; AI geo-fencing alerts</span></div>
+                <div class="exp-achievement"><i class="fas fa-trophy"></i><span>Earned 5 verified certifications in Java, DSA, Python &amp; GenAI</span></div>
               </div>
-              <div class="exp-tags">
-                <span>HTML/CSS</span><span>JavaScript</span><span>Java</span><span>DSA</span><span>SQL</span>
-              </div>
+              <div class="exp-tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>MySQL</span><span>Java</span></div>
             </div>
           </div>
 
-          <!-- Item 2 -->
-          <div class="exp-item" data-aos="fade-up" data-aos-delay="200">
+          <div class="exp-item ex-intl" data-aos="fade-up" data-aos-delay="200">
             <div class="exp-item-left">
-              <div class="exp-icon pursuing">
-                <i class="fas fa-university"></i>
-              </div>
+              <div class="exp-icon pursuing"><i class="fas fa-globe"></i></div>
               <div class="exp-line"></div>
             </div>
             <div class="exp-card">
               <div class="exp-card-header">
                 <div>
-                  <span class="exp-status pursuing-tag">🎓 Pursuing</span>
-                  <h3>B.Tech – Computer Science &amp; Information Technology</h3>
-                  <p class="exp-org"><i class="fas fa-university"></i> Sagar Institute of Research &amp; Technology (SIRT), Ayodhya Bypass, Bhopal</p>
+                  <span class="exp-status pursuing-tag">🏆 International Hackathon</span>
+                  <h3>INNOVIK 6.0 — Core Team Member</h3>
+                  <p class="exp-org"><i class="fas fa-shield-alt"></i> SafeTour360° · Tourist Safety &amp; Incident Response</p>
                 </div>
-                <span class="exp-year">2023 – 2027</span>
+                <span class="exp-year">15 – 16 Sep 2026</span>
               </div>
-              <p class="exp-desc">Studying core CS subjects including Data Structures, Algorithms, DBMS, and Web Technologies. Applying theoretical knowledge through hands-on projects.</p>
+              <p class="exp-desc">Built and presented a real-time tourist-safety and incident-response prototype as a core team member under international hackathon conditions.</p>
               <div class="exp-achievements">
-                <div class="exp-achievement">
-                  <i class="fas fa-star"></i>
-                  <span>CGPA: 7.31</span>
-                </div>
-                <div class="exp-achievement">
-                  <i class="fas fa-star"></i>
-                  <span>Active project builder</span>
-                </div>
-                <div class="exp-achievement">
-                  <i class="fas fa-star"></i>
-                  <span>NPTEL certified</span>
-                </div>
+                <div class="exp-achievement"><i class="fas fa-star"></i><span>Rapid UI, Digital Tourist ID &amp; SOS alert workflow implementation</span></div>
+                <div class="exp-achievement"><i class="fas fa-star"></i><span>Live pitch &amp; technical architecture presentation to judges</span></div>
               </div>
-              <div class="exp-tags">
-                <span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>OOPs</span><span>Web Dev</span>
-              </div>
+              <div class="exp-tags"><span>SafeTour360°</span><span>Geofencing</span><span>MERN Stack</span></div>
             </div>
           </div>
 
-          <!-- Item 3 -->
-          <div class="exp-item" data-aos="fade-up" data-aos-delay="300">
+          <div class="exp-item ex-natl" data-aos="fade-up" data-aos-delay="300">
             <div class="exp-item-left">
-              <div class="exp-icon done">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
+              <div class="exp-icon done"><i class="fas fa-laptop-code"></i></div>
             </div>
             <div class="exp-card">
               <div class="exp-card-header">
                 <div>
-                  <span class="exp-status done-tag">✅ Completed</span>
-                  <h3>B.A – Hindi Honours</h3>
-                  <p class="exp-org"><i class="fas fa-map-marker-alt"></i> Motihari Degree Evening College, Motihari, Bihar</p>
+                  <span class="exp-status done-tag">🚀 National Hackathon</span>
+                  <h3>KLEOS 4.0 — National-Level Hackathon</h3>
+                  <p class="exp-org"><i class="fas fa-map-marker-alt"></i> Ramrao Adik Institute of Technology, Navi Mumbai</p>
                 </div>
-                <span class="exp-year done-year">2020 – 2023</span>
+                <span class="exp-year done-year">19 – 20 Jun 2026</span>
               </div>
-              <p class="exp-desc">Completed graduation with Hindi Honours. Developed strong communication, writing, leadership, and event management skills.</p>
+              <p class="exp-desc">Competed in rapid software prototyping at Ramrao Adik Institute of Technology (RAIT), Navi Mumbai, solving real-world engineering challenges under tight deadlines.</p>
               <div class="exp-achievements">
-                <div class="exp-achievement">
-                  <i class="fas fa-check-circle"></i>
-                  <span>Percentage: 61%</span>
-                </div>
-                <div class="exp-achievement">
-                  <i class="fas fa-check-circle"></i>
-                  <span>Leadership & Event Management</span>
-                </div>
+                <div class="exp-achievement"><i class="fas fa-check-circle"></i><span>Rapid Full-Stack Prototyping under 24-hour sprint</span></div>
+                <div class="exp-achievement"><i class="fas fa-check-circle"></i><span>Problem Solving &amp; Cross-Team Collaboration</span></div>
               </div>
-              <div class="exp-tags">
-                <span>Communication</span><span>Leadership</span><span>Writing</span>
-              </div>
+              <div class="exp-tags"><span>Prototyping</span><span>Problem Solving</span><span>Leadership</span></div>
             </div>
           </div>
-
         </div>
 
-        <!-- Right: Stats Panel -->
+        <!-- Stats Panel -->
         <div class="exp-stats-panel" data-aos="fade-left" data-aos-delay="150">
           <h3>Quick Stats</h3>
-          <div class="exp-stat-item">
+          <div class="exp-stat-item st-teal">
             <div class="exp-stat-icon"><i class="fas fa-project-diagram"></i></div>
-            <div>
-              <span class="exp-stat-num">3+</span>
-              <span class="exp-stat-label">Projects Built</span>
-            </div>
+            <div><span class="exp-stat-num" id="exp-proj-count">2</span><span class="exp-stat-label">Featured Projects</span></div>
           </div>
-          <div class="exp-stat-item">
+          <div class="exp-stat-item st-blush">
             <div class="exp-stat-icon"><i class="fas fa-certificate"></i></div>
-            <div>
-              <span class="exp-stat-num">2</span>
-              <span class="exp-stat-label">Certifications</span>
-            </div>
+            <div><span class="exp-stat-num">5</span><span class="exp-stat-label">Certifications</span></div>
           </div>
-          <div class="exp-stat-item">
-            <div class="exp-stat-icon"><i class="fas fa-code"></i></div>
-            <div>
-              <span class="exp-stat-num">5+</span>
-              <span class="exp-stat-label">Technologies</span>
-            </div>
+          <div class="exp-stat-item st-amber">
+            <div class="exp-stat-icon"><i class="fas fa-trophy"></i></div>
+            <div><span class="exp-stat-num">2</span><span class="exp-stat-label">Hackathons</span></div>
           </div>
-          <div class="exp-stat-item">
+          <div class="exp-stat-item st-cyan">
             <div class="exp-stat-icon"><i class="fas fa-graduation-cap"></i></div>
-            <div>
-              <span class="exp-stat-num">7.31</span>
-              <span class="exp-stat-label">Current CGPA</span>
-            </div>
+            <div><span class="exp-stat-num">7.44</span><span class="exp-stat-label">Current CGPA</span></div>
           </div>
           <div class="exp-available-box">
             <span class="exp-pulse-green"></span>
             <div>
               <strong>Open to Work</strong>
-              <p>Available for internships &amp; placements</p>
+              <p>Seeking Software / Full-Stack roles</p>
             </div>
           </div>
         </div>
@@ -780,96 +782,100 @@
       <div class="section-header" data-aos="fade-up">
         <h2>My <span class="highlight">Education</span></h2>
         <div class="section-line"></div>
-        <p>My academic journey &amp; qualifications</p>
+        <p>Academic qualifications, technical foundation &amp; continuous growth</p>
       </div>
-
       <div class="edu-timeline">
 
-        <!-- B.Tech -->
-        <div class="edu-timeline-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="edu-timeline-left">
-            <div class="edu-timeline-icon">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <div class="edu-timeline-line"></div>
-          </div>
-          <div class="edu-timeline-card">
-            <div class="edu-card-header">
+        <article class="edu-timeline-card edu-featured ed-btech" data-aos="fade-up" data-aos-delay="100">
+          <div class="edu-card-top">
+            <div class="edu-card-lead">
+              <div class="edu-timeline-icon"><i class="fas fa-graduation-cap"></i></div>
               <div>
-                <span class="edu-tag pursuing">🎓 Currently Pursuing</span>
+                <span class="edu-tag pursuing"><span class="edu-pulse"></span> Currently Pursuing</span>
                 <h3>B.Tech – Computer Science &amp; Information Technology</h3>
-                <p class="edu-inst"><i class="fas fa-university"></i> Sagar Institute of Research &amp; Technology (SIRT), Ayodhya Bypass, Bhopal</p>
+                <p class="edu-inst"><i class="fas fa-university"></i> Sagar Institute of Research &amp; Technology (SIRT), Bhopal</p>
               </div>
-              <div class="edu-year-badge">2023 – 2027</div>
             </div>
-            <div class="edu-card-body">
-              <p>Focusing on core CS subjects including Data Structures, Algorithms, Web Development, DBMS, and Software Engineering.</p>
+            <div class="edu-card-metrics">
+              <div class="edu-score-box">
+                <span class="edu-score-label">Current CGPA</span>
+                <strong class="edu-score-val">7.44 <span>/ 10</span></strong>
+              </div>
+              <span class="edu-year-badge"><i class="fas fa-calendar-alt"></i> Jul 2023 – Jun 2027</span>
+            </div>
+          </div>
+          <div class="edu-card-body">
+            <p>Focusing on core Computer Science engineering principles including Data Structures &amp; Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Full-Stack MERN Web Development.</p>
+            <div class="edu-card-foot">
               <div class="edu-highlights">
-                <span><i class="fas fa-star"></i> CGPA: 7.31</span>
                 <span><i class="fas fa-map-marker-alt"></i> Bhopal, M.P.</span>
-                <span><i class="fas fa-book"></i> Full Time</span>
+                <span><i class="fas fa-book-open"></i> Full-Time Degree</span>
+                <span><i class="fas fa-user-graduate"></i> Class of 2027</span>
               </div>
-              <div class="edu-subjects">
-                <span>DSA</span><span>DBMS</span><span>OOPs</span><span>Web Dev</span><span>SQL</span>
-              </div>
+              <div class="edu-subjects"><span>DSA</span><span>OOP</span><span>DBMS</span><span>OS</span><span>React.js</span><span>Node.js</span></div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- B.A -->
-        <div class="edu-timeline-item" data-aos="fade-up" data-aos-delay="200">
-          <div class="edu-timeline-left">
-            <div class="edu-timeline-icon completed">
-              <i class="fas fa-university"></i>
-            </div>
-            <div class="edu-timeline-line"></div>
-          </div>
-          <div class="edu-timeline-card">
-            <div class="edu-card-header">
-              <div>
-                <span class="edu-tag completed">✅ Completed</span>
-                <h3>Graduation – B.A (Hindi Honours)</h3>
-                <p class="edu-inst"><i class="fas fa-map-marker-alt"></i> Motihari Degree Evening College, Motihari, Bihar</p>
-              </div>
-              <div class="edu-year-badge completed">2020 – 2023</div>
-            </div>
-            <div class="edu-card-body">
-              <p>Completed graduation with Hindi Honours, developing strong communication, writing, and analytical skills.</p>
-              <div class="edu-highlights">
-                <span><i class="fas fa-percent"></i> 61%</span>
-                <span><i class="fas fa-map-marker-alt"></i> Motihari, Bihar</span>
-                <span><i class="fas fa-book"></i> Hindi Honours</span>
-              </div>
+        <article class="edu-timeline-card ed-ba" data-aos="fade-up" data-aos-delay="160">
+          <div class="edu-mini-head">
+            <div class="edu-timeline-icon"><i class="fas fa-university"></i></div>
+            <div class="edu-mini-badges">
+              <span class="edu-tag completed"><i class="fas fa-check-circle"></i> Completed</span>
+              <span class="edu-score-pill">60.33%</span>
             </div>
           </div>
-        </div>
+          <h3>Graduation – B.A (Hindi Honours)</h3>
+          <p class="edu-inst"><i class="fas fa-university"></i> Motihari Degree Evening College, Motihari, Bihar</p>
+          <p class="edu-mini-desc">Completed undergraduate degree in Hindi Honours, strengthening communication, technical writing, leadership, and analytical thinking.</p>
+          <div class="edu-mini-foot">
+            <div class="edu-highlights">
+              <span><i class="fas fa-calendar-check"></i> Jun 2020 – Jul 2023</span>
+              <span><i class="fas fa-map-marker-alt"></i> Motihari, Bihar</span>
+            </div>
+            <div class="edu-subjects"><span>Hindi Honours</span><span>Communication</span><span>Leadership</span></div>
+          </div>
+        </article>
 
-        <!-- 12th -->
-        <div class="edu-timeline-item" data-aos="fade-up" data-aos-delay="300">
-          <div class="edu-timeline-left">
-            <div class="edu-timeline-icon completed">
-              <i class="fas fa-school"></i>
+        <article class="edu-timeline-card ed-xii" data-aos="fade-up" data-aos-delay="220">
+          <div class="edu-mini-head">
+            <div class="edu-timeline-icon"><i class="fas fa-school"></i></div>
+            <div class="edu-mini-badges">
+              <span class="edu-tag completed"><i class="fas fa-check-circle"></i> Completed</span>
+              <span class="edu-score-pill">65.4%</span>
             </div>
           </div>
-          <div class="edu-timeline-card">
-            <div class="edu-card-header">
-              <div>
-                <span class="edu-tag completed">✅ Completed</span>
-                <h3>Higher Secondary – 12th</h3>
-                <p class="edu-inst"><i class="fas fa-map-marker-alt"></i> R.M.L H/S Mahammadpur, Tecknawas, Gopalganj, Bihar</p>
-              </div>
-              <div class="edu-year-badge completed">2018 – 2020</div>
+          <h3>Class XII (Senior Secondary)</h3>
+          <p class="edu-inst"><i class="fas fa-school"></i> Dr. R.M.L.S. S. School, Mohammadpur, Gopalganj</p>
+          <p class="edu-mini-desc">Completed Senior Secondary education in the Science stream with core focus on Mathematics and Physics.</p>
+          <div class="edu-mini-foot">
+            <div class="edu-highlights">
+              <span><i class="fas fa-calendar-check"></i> 2018 – 2020</span>
+              <span><i class="fas fa-map-marker-alt"></i> Gopalganj, Bihar</span>
             </div>
-            <div class="edu-card-body">
-              <p>Completed Higher Secondary with Science stream including Mathematics, Physics, and Computer Science.</p>
-              <div class="edu-highlights">
-                <span><i class="fas fa-percent"></i> 65.2%</span>
-                <span><i class="fas fa-map-marker-alt"></i> Gopalganj, Bihar</span>
-                <span><i class="fas fa-flask"></i> Science Stream</span>
-              </div>
+            <div class="edu-subjects"><span>Science Stream</span><span>Mathematics</span><span>Physics</span></div>
+          </div>
+        </article>
+
+        <article class="edu-timeline-card ed-x" data-aos="fade-up" data-aos-delay="280">
+          <div class="edu-mini-head">
+            <div class="edu-timeline-icon"><i class="fas fa-book-reader"></i></div>
+            <div class="edu-mini-badges">
+              <span class="edu-tag completed"><i class="fas fa-check-circle"></i> Completed</span>
+              <span class="edu-score-pill">61.4%</span>
             </div>
           </div>
-        </div>
+          <h3>Class X (Secondary)</h3>
+          <p class="edu-inst"><i class="fas fa-school"></i> R.M.L. High School, Mohammadpur, Gopalganj</p>
+          <p class="edu-mini-desc">Completed Secondary schooling building strong quantitative, logical reasoning, and foundational problem-solving skills.</p>
+          <div class="edu-mini-foot">
+            <div class="edu-highlights">
+              <span><i class="fas fa-calendar-check"></i> 2017 – 2018</span>
+              <span><i class="fas fa-map-marker-alt"></i> Gopalganj, Bihar</span>
+            </div>
+            <div class="edu-subjects"><span>Mathematics</span><span>Science</span><span>Foundations</span></div>
+          </div>
+        </article>
 
       </div>
     </div>
@@ -881,68 +887,126 @@
       <div class="section-header" data-aos="fade-up">
         <h2>My <span class="highlight">Certifications</span></h2>
         <div class="section-line"></div>
-        <p>Verified skills &amp; completed courses — Total: <span id="cert-count" style="color:var(--primary);font-weight:700;">2</span></p>
+        <p>Verified credentials &amp; completed courses — Total: <span id="cert-count" class="cert-total-count">5</span></p>
       </div>
 
-      <!-- Cert Cards Grid -->
       <div class="cert-pro-grid" id="cert-grid">
 
-        <!-- NPTEL -->
-        <div class="cert-pro-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="cert-pro-card cert-featured ct-blush" data-aos="fade-up" data-aos-delay="100">
           <div class="cert-pro-left">
-            <div class="cert-pro-icon">
-              <i class="fas fa-microchip"></i>
-            </div>
+            <div class="cert-pro-icon"><i class="fab fa-java"></i></div>
             <div class="cert-pro-line"></div>
           </div>
           <div class="cert-pro-body">
             <div class="cert-pro-header">
               <div>
-                <span class="cert-pro-tag">✅ Completed</span>
-                <h3>NPTEL – Fundamental Algorithms: Design &amp; Analysis</h3>
+                <span class="cert-pro-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                <h3>Java and Data Structures &amp; Algorithms Training</h3>
+                <p class="cert-pro-issuer"><i class="fas fa-building"></i> Sheryians Coding School</p>
+              </div>
+              <span class="cert-pro-badge">Java &amp; DSA</span>
+            </div>
+            <p class="cert-pro-desc">Completed intensive structured training in Core Java, Object-Oriented Programming, and Data Structures &amp; Algorithms problem solving.</p>
+            <div class="cert-pro-meta">
+              <span><i class="fas fa-calendar-check"></i> Nov 2024 – Jul 2025</span>
+              <span><i class="fas fa-award"></i> Sheryians Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-pro-card ct-teal" data-aos="fade-up" data-aos-delay="160">
+          <div class="cert-pro-left">
+            <div class="cert-pro-icon"><i class="fas fa-microchip"></i></div>
+            <div class="cert-pro-line"></div>
+          </div>
+          <div class="cert-pro-body">
+            <div class="cert-pro-header">
+              <div>
+                <span class="cert-pro-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                <h3>NPTEL – Fundamental Data Structures and Algorithms</h3>
                 <p class="cert-pro-issuer"><i class="fas fa-building"></i> National Programme on Technology Enhanced Learning (NPTEL)</p>
               </div>
               <span class="cert-pro-badge">Algorithms</span>
             </div>
-            <p class="cert-pro-desc">Completed a structured course on the design and analysis of fundamental algorithms under NPTEL — a government-backed learning platform.</p>
+            <p class="cert-pro-desc">Completed government-backed NPTEL certification covering core algorithm design, complexity analysis, and foundational data structures.</p>
             <div class="cert-pro-meta">
-              <span><i class="fas fa-calendar-check"></i> 2024</span>
-              <span><i class="fas fa-clock"></i> Online Course</span>
+              <span><i class="fas fa-calendar-check"></i> Jan – Feb 2025</span>
               <span><i class="fas fa-award"></i> NPTEL Certified</span>
             </div>
           </div>
         </div>
 
-        <!-- Java -->
-        <div class="cert-pro-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="cert-pro-card ct-cyan" data-aos="fade-up" data-aos-delay="220">
           <div class="cert-pro-left">
-            <div class="cert-pro-icon java">
-              <i class="fab fa-java"></i>
-            </div>
+            <div class="cert-pro-icon"><i class="fab fa-python"></i></div>
             <div class="cert-pro-line"></div>
           </div>
           <div class="cert-pro-body">
             <div class="cert-pro-header">
               <div>
-                <span class="cert-pro-tag">✅ Completed</span>
-                <h3>Java Programming – Core Java &amp; OOPs</h3>
-                <p class="cert-pro-issuer"><i class="fas fa-building"></i> Sheriyans Coding School</p>
+                <span class="cert-pro-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                <h3>NPTEL – Python for Data Science</h3>
+                <p class="cert-pro-issuer"><i class="fas fa-building"></i> NPTEL (4-Week Course)</p>
               </div>
-              <span class="cert-pro-badge java">Programming</span>
+              <span class="cert-pro-badge">Python · 56%</span>
             </div>
-            <p class="cert-pro-desc">Completed structured training in core Java programming including OOPs concepts, collections, exception handling, and real-world problem solving.</p>
+            <p class="cert-pro-desc">Completed 4-week NPTEL certification on Python programming fundamentals for data analysis and data science workflows (Score: 56%).</p>
             <div class="cert-pro-meta">
-              <span><i class="fas fa-calendar-check"></i> 2024</span>
-              <span><i class="fas fa-clock"></i> Online Course</span>
-              <span><i class="fas fa-award"></i> Sheriyans Certified</span>
+              <span><i class="fas fa-calendar-check"></i> Jul – Aug 2026</span>
+              <span><i class="fas fa-clock"></i> 4-Week Course</span>
+              <span><i class="fas fa-award"></i> Score: 56%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-pro-card ct-amber" data-aos="fade-up" data-aos-delay="280">
+          <div class="cert-pro-left">
+            <div class="cert-pro-icon"><i class="fas fa-robot"></i></div>
+            <div class="cert-pro-line"></div>
+          </div>
+          <div class="cert-pro-body">
+            <div class="cert-pro-header">
+              <div>
+                <span class="cert-pro-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                <h3>Introduction to Prompt Engineering with GitHub Copilot</h3>
+                <p class="cert-pro-issuer"><i class="fas fa-building"></i> Generative AI &amp; Copilot Certification</p>
+              </div>
+              <span class="cert-pro-badge">Prompt Engg</span>
+            </div>
+            <p class="cert-pro-desc">Learned structured prompt engineering techniques and AI-assisted software development workflows using GitHub Copilot.</p>
+            <div class="cert-pro-meta">
+              <span><i class="fas fa-calendar-check"></i> 3 Nov 2026</span>
+              <span><i class="fas fa-award"></i> Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-pro-card ct-indigo" data-aos="fade-up" data-aos-delay="340">
+          <div class="cert-pro-left">
+            <div class="cert-pro-icon"><i class="fas fa-brain"></i></div>
+            <div class="cert-pro-line"></div>
+          </div>
+          <div class="cert-pro-body">
+            <div class="cert-pro-header">
+              <div>
+                <span class="cert-pro-tag"><i class="fas fa-check-circle"></i> Verified</span>
+                <h3>Get Started with Databricks for Generative AI</h3>
+                <p class="cert-pro-issuer"><i class="fas fa-building"></i> Databricks Academy</p>
+              </div>
+              <span class="cert-pro-badge">Generative AI</span>
+            </div>
+            <p class="cert-pro-desc">Explored Generative AI fundamentals, LLM workflows, and data-centric AI foundations on the Databricks platform.</p>
+            <div class="cert-pro-meta">
+              <span><i class="fas fa-calendar-check"></i> 3 Nov 2026</span>
+              <span><i class="fas fa-award"></i> Databricks Certified</span>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Add New Certificate -->
-      <div class="add-cert-box" data-aos="fade-up" data-aos-delay="100">
+      <!-- Add Certificate -->
+      <div class="add-cert-box" data-aos="fade-up">
         <h3><i class="fas fa-plus-circle"></i> Add New Certificate</h3>
         <div class="add-cert-form">
           <div class="form-group">
@@ -951,7 +1015,7 @@
           </div>
           <div class="form-group">
             <label for="cert-desc">Description</label>
-            <input type="text" id="cert-desc" placeholder="e.g. Completed React fundamentals and hooks" />
+            <input type="text" id="cert-desc" placeholder="e.g. Completed React fundamentals" />
           </div>
           <div class="form-group">
             <label for="cert-badge-input">Badge Label</label>
@@ -987,102 +1051,87 @@
       <div class="section-header" data-aos="fade-up">
         <h2>My <span class="highlight">Services</span></h2>
         <div class="section-line"></div>
-        <p>What I can build &amp; deliver for you</p>
+        <p>Full-stack engineering, intuitive UI &amp; scalable software solutions</p>
       </div>
 
       <div class="services-pro-grid">
 
-        <!-- Service 1 -->
-        <div class="service-pro-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-pro-card sv-teal" data-aos="fade-up" data-aos-delay="100">
           <div class="service-pro-top">
-            <div class="service-pro-icon">
-              <i class="fas fa-laptop-code"></i>
-            </div>
+            <div class="service-pro-icon"><i class="fas fa-laptop-code"></i></div>
             <span class="service-pro-number">01</span>
           </div>
-          <h3>Website Development</h3>
-          <p>Building clean, responsive, and modern websites using HTML, CSS, and JavaScript with a mobile-first approach and great user experience.</p>
+          <h3>Full-Stack MERN Apps</h3>
+          <p>Building end-to-end, responsive web applications and real-time dashboards using React.js, Node.js, Express.js, and MongoDB.</p>
           <ul class="service-pro-list">
-            <li><i class="fas fa-check"></i> Responsive Design</li>
-            <li><i class="fas fa-check"></i> Cross-browser Compatible</li>
-            <li><i class="fas fa-check"></i> Clean & Semantic Code</li>
+            <li><i class="fas fa-check-circle"></i> End-to-End MERN Architecture</li>
+            <li><i class="fas fa-check-circle"></i> Real-Time Telemetry &amp; Map UIs</li>
+            <li><i class="fas fa-check-circle"></i> Responsive Cross-Device Builds</li>
           </ul>
-          <div class="service-pro-tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
+          <div class="service-pro-tags"><span>React.js</span><span>Node.js</span><span>MongoDB</span></div>
         </div>
 
-        <!-- Service 2 -->
-        <div class="service-pro-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-pro-card sv-blush" data-aos="fade-up" data-aos-delay="200">
           <div class="service-pro-top">
-            <div class="service-pro-icon s2">
-              <i class="fas fa-server"></i>
-            </div>
+            <div class="service-pro-icon"><i class="fas fa-paint-brush"></i></div>
             <span class="service-pro-number">02</span>
           </div>
-          <h3>Software Development</h3>
-          <p>Building efficient, scalable software solutions using Java and OOPs principles with clean, maintainable, and well-structured code.</p>
+          <h3>Frontend &amp; UI Design</h3>
+          <p>Crafting clean, accessible user interfaces focused on fast usability, modern visual hierarchy, and smooth dark/light experiences.</p>
           <ul class="service-pro-list">
-            <li><i class="fas fa-check"></i> OOPs Based Architecture</li>
-            <li><i class="fas fa-check"></i> Clean Code Practices</li>
-            <li><i class="fas fa-check"></i> Problem-Oriented Solutions</li>
+            <li><i class="fas fa-check-circle"></i> User-Centered Component Design</li>
+            <li><i class="fas fa-check-circle"></i> Accessibility &amp; Mobile-First UI</li>
+            <li><i class="fas fa-check-circle"></i> Interactive Dashboards &amp; Themes</li>
           </ul>
-          <div class="service-pro-tags">
-            <span>Java</span><span>OOPs</span><span>DSA</span>
-          </div>
+          <div class="service-pro-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
         </div>
 
-        <!-- Service 3 -->
-        <div class="service-pro-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-pro-card sv-cyan" data-aos="fade-up" data-aos-delay="300">
           <div class="service-pro-top">
-            <div class="service-pro-icon s3">
-              <i class="fas fa-paint-brush"></i>
-            </div>
+            <div class="service-pro-icon"><i class="fas fa-server"></i></div>
             <span class="service-pro-number">03</span>
           </div>
-          <h3>UI Design</h3>
-          <p>Designing clean and intuitive user interfaces focused on usability, accessibility, and visual appeal that users love to interact with.</p>
+          <h3>Backend &amp; Database APIs</h3>
+          <p>Engineering secure RESTful APIs, authentication flows, and structured relational or NoSQL schemas for reliable application performance.</p>
           <ul class="service-pro-list">
-            <li><i class="fas fa-check"></i> User-Centered Design</li>
-            <li><i class="fas fa-check"></i> Accessibility Focused</li>
-            <li><i class="fas fa-check"></i> Modern Visual Style</li>
+            <li><i class="fas fa-check-circle"></i> RESTful Express.js APIs</li>
+            <li><i class="fas fa-check-circle"></i> MySQL &amp; MongoDB Modeling</li>
+            <li><i class="fas fa-check-circle"></i> Clean Validation &amp; Error Handling</li>
           </ul>
-          <div class="service-pro-tags">
-            <span>CSS</span><span>Figma</span><span>UI/UX</span>
-          </div>
+          <div class="service-pro-tags"><span>Express.js</span><span>MySQL</span><span>REST API</span></div>
         </div>
 
-        <!-- Service 4 -->
-        <div class="service-pro-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-pro-card sv-amber" data-aos="fade-up" data-aos-delay="400">
           <div class="service-pro-top">
-            <div class="service-pro-icon s4">
-              <i class="fas fa-code-branch"></i>
-            </div>
+            <div class="service-pro-icon"><i class="fas fa-code-branch"></i></div>
             <span class="service-pro-number">04</span>
           </div>
           <h3>Java &amp; DSA Solutions</h3>
-          <p>Writing efficient Java programs and solving complex algorithmic problems using Data Structures and Algorithms for optimal performance.</p>
+          <p>Writing maintainable object-oriented Java code and optimizing core algorithms and data structures for time and space efficiency.</p>
           <ul class="service-pro-list">
-            <li><i class="fas fa-check"></i> Algorithm Optimization</li>
-            <li><i class="fas fa-check"></i> Data Structure Usage</li>
-            <li><i class="fas fa-check"></i> Time & Space Complexity</li>
+            <li><i class="fas fa-check-circle"></i> OOP Architecture &amp; Design</li>
+            <li><i class="fas fa-check-circle"></i> Data Structures &amp; Algorithms</li>
+            <li><i class="fas fa-check-circle"></i> Complexity Optimization</li>
           </ul>
-          <div class="service-pro-tags">
-            <span>Java</span><span>DSA</span><span>SQL</span>
-          </div>
+          <div class="service-pro-tags"><span>Java</span><span>OOP</span><span>DSA</span></div>
         </div>
 
       </div>
 
-      <!-- CTA Banner -->
       <div class="services-cta" data-aos="fade-up" data-aos-delay="100">
         <div class="services-cta-text">
-          <h3>Have a project in mind?</h3>
-          <p>Let's collaborate and build something amazing together.</p>
+          <span class="services-cta-pill"><i class="fas fa-bolt"></i> Open for Internships &amp; Projects</span>
+          <h3>Have a project or role in mind?</h3>
+          <p>Let's collaborate and build clean, scalable software together.</p>
         </div>
-        <a href="#contact" class="btn btn-primary">
-          <i class="fas fa-paper-plane"></i> Let's Talk
-        </a>
+        <div class="services-cta-actions">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Let's Talk
+          </a>
+          <a href="images/Rustam-Resume.pdf" data-open-resume class="btn btn-outline">
+            <i class="fas fa-file-pdf"></i> View Resume
+          </a>
+        </div>
       </div>
 
     </div>
@@ -1094,72 +1143,86 @@
       <div class="section-header" data-aos="fade-up">
         <h2>Get In <span class="highlight">Touch</span></h2>
         <div class="section-line"></div>
-        <p>Have a project in mind? Let's talk!</p>
+        <p>Open to Software Engineering, Full-Stack MERN roles &amp; collaborations</p>
       </div>
       <div class="contact-grid">
+
         <div class="contact-info" data-aos="fade-right" data-aos-delay="100">
-          <h3>Contact Information</h3>
-          <div class="contact-item">
-            <i class="fas fa-envelope"></i>
-            <div>
-              <span>Email</span>
-              <a href="mailto:rustamali5896@gmail.com">rustamali5896@gmail.com</a>
-            </div>
+          <div class="contact-info-head">
+            <span class="contact-avail-pill"><span class="contact-avail-dot"></span> Available for Opportunities</span>
+            <h3>Let's Connect</h3>
+            <p class="contact-info-sub">Reach out directly for full-stack internships, software roles, or project collaborations.</p>
           </div>
-          <div class="contact-item">
-            <i class="fas fa-phone"></i>
-            <div>
-              <span>Phone</span>
-              <a href="tel:+917277891135">+91 7277891135</a>
-            </div>
+
+          <div class="contact-item-list">
+            <a href="mailto:rustamali5896@gmail.com" class="contact-item ci-teal">
+              <span class="contact-item-icon"><i class="fas fa-envelope"></i></span>
+              <span class="contact-item-text">
+                <span class="contact-item-label">Email</span>
+                <strong>rustamali5896@gmail.com</strong>
+              </span>
+              <i class="fas fa-arrow-right contact-item-arrow" aria-hidden="true"></i>
+            </a>
+            <a href="tel:+917277891135" class="contact-item ci-blush">
+              <span class="contact-item-icon"><i class="fas fa-phone"></i></span>
+              <span class="contact-item-text">
+                <span class="contact-item-label">Phone</span>
+                <strong>+91 7277891135</strong>
+              </span>
+              <i class="fas fa-arrow-right contact-item-arrow" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" class="contact-item ci-cyan">
+              <span class="contact-item-icon"><i class="fab fa-linkedin-in"></i></span>
+              <span class="contact-item-text">
+                <span class="contact-item-label">LinkedIn</span>
+                <strong>linkedin.com/in/rustam-ali</strong>
+              </span>
+              <i class="fas fa-arrow-right contact-item-arrow" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="contact-item ci-amber">
+              <span class="contact-item-icon"><i class="fab fa-github"></i></span>
+              <span class="contact-item-text">
+                <span class="contact-item-label">GitHub</span>
+                <strong>github.com/RUSTAM5896</strong>
+              </span>
+              <i class="fas fa-arrow-right contact-item-arrow" aria-hidden="true"></i>
+            </a>
           </div>
-          <div class="contact-item">
-            <i class="fab fa-linkedin-in"></i>
-            <div>
-              <span>LinkedIn</span>
-              <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener">linkedin.com/in/rustam-ali-509860297</a>
+
+          <div class="contact-info-foot">
+            <span class="contact-loc"><i class="fas fa-map-marker-alt"></i> Bhopal, Madhya Pradesh, India</span>
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://x.com/home" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="mailto:rustamali5896@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
             </div>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-github"></i>
-            <div>
-              <span>GitHub</span>
-              <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener">github.com/RUSTAM5896</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <i class="fab fa-twitter"></i>
-            <div>
-              <span>Twitter / X</span>
-              <a href="https://x.com/home" target="_blank" rel="noopener">x.com/rustamali</a>
-            </div>
-          </div>
-          <div class="contact-socials">
-            <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://x.com/home" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="mailto:rustamali5896@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
           </div>
         </div>
+
         <div class="contact-form" data-aos="fade-left" data-aos-delay="200">
+          <div class="contact-form-head">
+            <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+            <p>Fill out the form below and I will get back to you promptly.</p>
+          </div>
           <form id="contactForm">
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" placeholder="Rustam Ali" required />
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required />
               </div>
               <div class="form-group">
                 <label for="email">Your Email</label>
-                <input type="email" id="email" name="email" placeholder="rustam@email.com" required />
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
               </div>
             </div>
             <div class="form-group">
               <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required />
+              <input type="text" id="subject" name="subject" placeholder="e.g. Full-Stack Role / Project Collaboration" required />
             </div>
             <div class="form-group">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your role, project, or inquiry..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">
               <i class="fas fa-paper-plane"></i> Send Message
@@ -1167,24 +1230,40 @@
             <p id="form-status" class="form-status"></p>
           </form>
         </div>
+
       </div>
     </div>
   </section>
 
   <!-- ========== FOOTER ========== -->
   <footer id="footer">
+    <div class="footer-top-bar" aria-hidden="true"></div>
     <div class="footer-container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#home" class="nav-logo">Rustam<span>Ali</span></a>
-          <p>Passionate B.Tech CSIT student focused on building responsive websites and real-world software solutions with modern web technologies.</p>
+          <a href="#home" class="nav-logo">
+            <span class="nav-logo-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 19V5H13.4C16.5 5 18.5 6.8 18.5 9.6C18.5 11.7 17.2 13.4 15 14L19 19H15.2L11.6 14.3H8.4V19H5ZM8.4 11.6H13C14.4 11.6 15.2 10.9 15.2 9.7C15.2 8.4 14.4 7.7 13 7.7H8.4V11.6Z" fill="currentColor"/>
+                <circle cx="19" cy="5.5" r="2.2" fill="#DF9C8B"/>
+              </svg>
+            </span>
+            <span class="nav-logo-copy">
+              <span class="nav-logo-text">Rustam <span>Ali</span></span>
+              <span class="nav-logo-sub">Software Engineer</span>
+            </span>
+          </a>
+          <p>B.Tech CSIT undergraduate crafting full-stack MERN applications and scalable software with React.js, Node.js, Express.js, Java, MySQL &amp; MongoDB.</p>
           <div class="footer-available">
             <span class="avail-dot"></span>
-            Open to internships, freelance projects &amp; placement opportunities
+            Seeking Software Developer &amp; Full-Stack roles
           </div>
-          <a href="mailto:rustamali5896@gmail.com" class="footer-email">
-            <i class="fas fa-envelope"></i> rustamali5896@gmail.com
-          </a>
+          <div class="footer-direct-links">
+            <a href="mailto:rustamali5896@gmail.com" class="footer-email">
+              <i class="fas fa-envelope"></i> rustamali5896@gmail.com
+            </a>
+            <span class="footer-loc"><i class="fas fa-map-marker-alt"></i> Bhopal, India</span>
+          </div>
         </div>
         <div class="footer-links">
           <h4>Quick Links</h4>
@@ -1193,36 +1272,109 @@
             <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
             <li><a href="#skills"><i class="fas fa-chevron-right"></i> Skills</a></li>
             <li><a href="#projects"><i class="fas fa-chevron-right"></i> Projects</a></li>
-            <li><a href="images/Rustam-Resume.pdf" download="Rustam_Ali_Resume.pdf"><i class="fas fa-chevron-right"></i> Resume</a></li>
+            <li><a href="#experience"><i class="fas fa-chevron-right"></i> Experience</a></li>
+            <li><a href="#education"><i class="fas fa-chevron-right"></i> Education</a></li>
             <li><a href="#certifications"><i class="fas fa-chevron-right"></i> Certifications</a></li>
             <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
           </ul>
         </div>
         <div class="footer-contact">
-          <h4>Connect With Me</h4>
+          <h4>Connect &amp; Resume</h4>
+          <p class="footer-connect-copy">Let's build reliable full-stack products together. Explore my profile or grab my resume.</p>
           <div class="footer-socials">
-            <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" aria-label="GitHub" data-tooltip="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://x.com/home" target="_blank" rel="noopener" aria-label="Twitter" data-tooltip="Twitter / X"><i class="fab fa-twitter"></i></a>
-            <a href="mailto:rustamali5896@gmail.com" aria-label="Email" data-tooltip="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/rustam-ali-509860297" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://x.com/home" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="mailto:rustamali5896@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
           </div>
-          <p class="footer-tagline">"Let's build something amazing together."</p>
+          <div class="footer-cta-actions">
+            <a href="images/Rustam-Resume.pdf" data-open-resume class="btn btn-sm btn-primary">
+              <i class="fas fa-file-pdf"></i> View Resume
+            </a>
+            <a href="#contact" class="btn btn-sm btn-outline">
+              <i class="fas fa-paper-plane"></i> Hire / Contact
+            </a>
+          </div>
+          <p class="footer-tagline">"Magic happens behind the doors."</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Rustam Ali | All Rights Reserved</p>
+        <p>&copy; 2026 <strong>Rustam Ali</strong> · All Rights Reserved</p>
         <div class="footer-tech-stack">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Java</span>
-          <span>DSA</span>
-          <span>SQL</span>
+          <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>MySQL</span><span>Java</span><span>DSA</span>
         </div>
-        <p>Designed &amp; Developed by <strong>Rustam Ali</strong></p>
+        <p>Designed &amp; Built by <strong>Rustam Ali</strong></p>
       </div>
     </div>
   </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="pf-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="pf-modal-backdrop" data-close-modal></div>
+    <div class="pf-modal-dialog">
+      <div class="pf-modal-head">
+        <div class="pf-modal-head-title">
+          <i class="fas fa-folder-open"></i>
+          <h3 id="projectModalHeading">Project Details</h3>
+        </div>
+        <button type="button" class="pf-modal-close" data-close-modal aria-label="Close project details">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="pf-modal-body" id="projectModalBody">
+        <div class="project-modal-media" id="projectModalMedia"></div>
+        <div class="project-modal-meta">
+          <span class="project-modal-badge" id="projectModalCategory"></span>
+          <span class="project-modal-date" id="projectModalDate"></span>
+        </div>
+        <h2 class="project-modal-title" id="projectModalTitle"></h2>
+        <p class="project-modal-desc" id="projectModalDesc"></p>
+        <div class="project-modal-subtitle">Key Highlights &amp; Architecture</div>
+        <ul class="project-modal-list" id="projectModalFeatures"></ul>
+        <div class="project-modal-subtitle">Tech Stack</div>
+        <div class="project-modal-tags" id="projectModalTags"></div>
+        <div class="project-modal-footer">
+          <a id="projectModalGithub" href="https://github.com/RUSTAM5896" target="_blank" rel="noopener" class="btn btn-primary">
+            <i class="fab fa-github"></i> View on GitHub
+          </a>
+          <a href="#contact" class="btn btn-outline" data-close-modal>
+            <i class="fas fa-paper-plane"></i> Discuss This Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Viewer Modal -->
+  <div id="resumeModal" class="pf-modal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
+    <div class="pf-modal-backdrop" data-close-modal></div>
+    <div class="pf-modal-dialog resume-dialog">
+      <div class="pf-modal-head">
+        <div class="pf-modal-head-title">
+          <i class="fas fa-file-pdf"></i>
+          <h3 id="resumeModalTitle">Rustam Ali — Resume</h3>
+        </div>
+        <div class="pf-modal-actions">
+          <a href="images/Rustam-Resume.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">
+            <i class="fas fa-external-link-alt"></i> Open Tab
+          </a>
+          <a href="images/Rustam-Resume.pdf" download="Rustam_Ali_Resume.pdf" class="btn btn-sm btn-primary">
+            <i class="fas fa-download"></i> Download
+          </a>
+          <button type="button" class="pf-modal-close" data-close-modal aria-label="Close resume viewer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="resume-modal-body">
+        <iframe id="resumeFrame" class="resume-frame" title="Rustam Ali Resume PDF"></iframe>
+        <div class="resume-fallback-bar">
+          <span>Having trouble viewing the embedded PDF on mobile?</span>
+          <a href="images/Rustam-Resume.pdf" target="_blank" rel="noopener">Open Resume PDF directly</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Back to Top -->
   <button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
@@ -1230,81 +1382,40 @@
   <!-- Scripts -->
   <script src="assets/js/jquery.min.js"></script>
   <script src="assets/js/jquery.scrolly.min.js"></script>
-  <script src="assets/js/browser.min.js"></script>
-  <script src="assets/js/breakpoints.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
   <script>
-    (function() {
-      // EmailJS integration for contact form.
-      // Replace the values below with your EmailJS credentials.
-      // Paste your EmailJS Service ID, Template ID, and Public Key here.
-      const serviceID = 'YOUR_SERVICE_ID'; // <-- Your EmailJS Service ID
-      const templateID = 'YOUR_TEMPLATE_ID'; // <-- Your EmailJS Template ID
-      const publicKey = 'YOUR_PUBLIC_KEY';   // <-- Your EmailJS Public Key
-      const fallbackEmail = 'rustamali5896@gmail.com';
+    (function(){
+      const serviceID='YOUR_SERVICE_ID',templateID='YOUR_TEMPLATE_ID',publicKey='YOUR_PUBLIC_KEY';
+      const fallback='rustamali5896@gmail.com';
+      const form=document.getElementById('contactForm');
+      const statusEl=document.getElementById('form-status');
+      const submitBtn=form?form.querySelector('button[type="submit"]'):null;
+      if(!form||!statusEl||!submitBtn) return;
 
-      emailjs.init(publicKey);
+      const isConfigured=typeof emailjs!=='undefined'
+        && serviceID!=='YOUR_SERVICE_ID'
+        && templateID!=='YOUR_TEMPLATE_ID'
+        && publicKey!=='YOUR_PUBLIC_KEY';
+      if(isConfigured){
+        emailjs.init(publicKey);
+      }
 
-      const form = document.getElementById('contactForm');
-      const statusText = document.getElementById('form-status');
-      const submitButton = form.querySelector('button[type="submit"]');
-
-      const sendViaMailClient = function(name, email, subject, message) {
-        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-        const mailtoLink = `mailto:${fallbackEmail}` +
-          `?subject=${encodeURIComponent(subject)}` +
-          `&body=${encodeURIComponent(body)}`;
-        window.location.href = mailtoLink;
+      const sendMail=function(n,e,s,m){
+        window.location.href='mailto:'+fallback+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
       };
-
-      form.addEventListener('submit', function(event) {
-        event.preventDefault();
-        statusText.textContent = '';
-        statusText.classList.remove('error');
-
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const subject = form.subject.value.trim();
-        const message = form.message.value.trim();
-
-        if (!name || !email || !subject || !message) {
-          statusText.textContent = 'Please complete all fields before sending.';
-          statusText.classList.add('error');
-          return;
-        }
-
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(email)) {
-          statusText.textContent = 'Please enter a valid email address.';
-          statusText.classList.add('error');
-          return;
-        }
-
-        if (serviceID === 'YOUR_SERVICE_ID' || templateID === 'YOUR_TEMPLATE_ID' || publicKey === 'YOUR_PUBLIC_KEY') {
-          sendViaMailClient(name, email, subject, message);
-          statusText.textContent = 'Opening your email client to send the message.';
-          return;
-        }
-
-        submitButton.disabled = true;
-        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-
-        emailjs.sendForm(serviceID, templateID, this)
-          .then(function() {
-            statusText.textContent = 'Message Sent Successfully';
-            statusText.classList.remove('error');
-            form.reset();
-          }, function(error) {
-            console.error('EmailJS error:', error);
-            statusText.textContent = 'Message failed to send. Opening email client as fallback...';
-            statusText.classList.add('error');
-            sendViaMailClient(name, email, subject, message);
-          })
-          .finally(function() {
-            submitButton.disabled = false;
-            submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-          });
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        statusEl.textContent='';statusEl.className='form-status';
+        const n=form.name.value.trim(),e=form.email.value.trim(),s=form.subject.value.trim(),m=form.message.value.trim();
+        if(!n||!e||!s||!m){statusEl.textContent='Please complete all fields.';statusEl.className='form-status error';return;}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){statusEl.textContent='Please enter a valid email.';statusEl.className='form-status error';return;}
+        if(!isConfigured){sendMail(n,e,s,m);statusEl.textContent='Opening your email client...';statusEl.className='form-status success';return;}
+        submitBtn.disabled=true;submitBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Sending...';
+        emailjs.sendForm(serviceID,templateID,this)
+          .then(function(){statusEl.textContent='Message sent successfully!';statusEl.className='form-status success';form.reset();})
+          .catch(function(){statusEl.textContent='Failed. Opening email client...';statusEl.className='form-status error';sendMail(n,e,s,m);})
+          .finally(function(){submitBtn.disabled=false;submitBtn.innerHTML='<i class="fas fa-paper-plane"></i> Send Message';});
       });
     })();
   </script>
@@ -1312,5 +1423,3 @@
 
 </body>
 </html>
-
-

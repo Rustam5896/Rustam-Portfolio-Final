@@ -1,0 +1,10 @@
+{
+  "name": "rustam-ali-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio website for Rustam Ali",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
